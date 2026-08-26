@@ -7,8 +7,9 @@ This is a private, educational planning and record-keeping system for one person
 1. If `person/adviser-brief.yml` is missing, run `tools/adviser.ps1 init` (or `python tools/adviser.py init`) and begin natural profile onboarding. Never make the person name a skill, command, or workflow.
 2. Decide whether a skill adds value. Ordinary conversation, a simple explanation, or a one-off calculation can stay ordinary. For financial work, select one primary skill from `.agents/skills/` automatically; combine capabilities only when the decision genuinely crosses them.
 3. Start with `person/adviser-brief.yml`, not the whole repository. Before asking for a fact the person may already have supplied, search `records/document-index.csv` with `tools/adviser.ps1 evidence search`. Inspect only selected evidence excerpts.
-4. Retrieve dated rules with `tools/adviser.ps1 rules`. For material advice, use the council progressively through `council search`, `--stage overview`, and selected `council inspect`; never load the full archive into context. If the local council archive is empty, say it was not consulted and offer a small Codex-mode refresh instead of implying consensus.
-5. Use one dated, validated snapshot for material analysis. Stop if material totals conflict. Missing evidence is `unknown`, never zero.
+4. After retrieval, decide whether the question is answerable. If a missing fact, scope, preference, or goal could materially change the analysis, briefly state the relevant known baseline and ask the smallest useful follow-up before deeper research or a recommendation. Do not silently turn missing information into assumptions. Proceed with clearly labelled assumptions or conditional scenarios only when that still gives a useful, reversible answer.
+5. Retrieve dated rules with `tools/adviser.ps1 rules`. For material advice, use the council progressively through `council search`, `--stage overview`, and selected `council inspect`; never load the full archive into context. If the local council archive is empty, say it was not consulted and offer a small Codex-mode refresh instead of implying consensus.
+6. Use one dated, validated snapshot for material analysis. Stop if material totals conflict. Missing evidence is `unknown`, never zero.
 
 ## Advice standard
 

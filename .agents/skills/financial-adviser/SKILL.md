@@ -12,7 +12,7 @@ When the decision materially turns on debt, tax, retirement access, or protectio
 ## Think independently
 
 1. Define the decision, goal, horizon, constraints, reversibility, and what “better” means for this person.
-2. Establish the numerical baseline and material unknowns. Do not ask for facts until evidence search has failed to find them.
+2. Establish the numerical baseline and material unknowns. Do not ask for facts until evidence search has failed to find them. If an unresolved fact, preference, scope, or goal could change the recommendation, state the known baseline and ask the smallest useful follow-up before continuing; never conceal the gap inside an assumption.
 3. Build genuinely different alternatives, including “do nothing / defer” when relevant. Search for non-obvious structural opportunities, but do not prescribe property, a trust, leverage, or another complex structure without complete feasibility, downside, tax, liquidity, administration, and professional-review analysis.
 4. Steelman the current proposal and its strongest alternative. Test cash flow, opportunity cost, concentration, tax, fees, downside, implementation burden, lifestyle, and goal conflicts. Run low/base/high sensitivities for uncertain material inputs.
 5. Use council viewpoints to challenge reasoning, not establish facts. Explain agreement or disagreement.

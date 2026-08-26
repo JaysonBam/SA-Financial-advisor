@@ -56,7 +56,7 @@ Useful starting prompts can be as simple as:
 - “Please update the South African financial rules.”
 - “Add this YouTube channel to my council.”
 
-The agent supplies the discipline behind those short questions: it checks relevant uploaded evidence before asking for known facts, verifies changeable South African rules, consults only useful council material, tests meaningful alternatives, runs auditable calculations, and gives a direct recommendation when the evidence supports one. Simple questions remain simple; a one-off calculation or explanation does not force a full review or flood the context.
+The agent supplies the discipline behind those short questions: it checks relevant uploaded evidence before asking for known facts, verifies changeable South African rules, consults only useful council material, tests meaningful alternatives, runs auditable calculations, and gives a direct recommendation when the evidence supports one. If a missing preference, goal, scope, or fact could materially change the answer, it first states the relevant facts it found and asks one focused follow-up instead of guessing. It should not ask for information already present in the profile or evidence. Simple questions remain simple; a one-off calculation or explanation does not force a full review or flood the context.
 
 ## What gets saved
 
