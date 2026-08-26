@@ -41,20 +41,22 @@ The initializer is idempotent: rerunning it creates missing structure and does n
 
 ## How to use it
 
-Talk to it as you would talk to a thoughtful adviser. These are useful starting prompts:
+Talk to it as you would talk to a thoughtful adviser. You do not need to tell it which skill, document, rule source, council member, calculator, or analysis method to use. It chooses those automatically when they add value.
 
-- “Help me build my financial profile. I want flexibility and security, but I do not want my life to revolve around maximising money.”
-- “I uploaded my employment contract and latest payslips. Check them before asking questions, then tell me whether I am missing any valuable employee benefits.”
-- “I have credit-card debt, a vehicle loan, and some savings. Give me a payoff plan, but test whether using all my cash would leave me too exposed.”
-- “Challenge my current savings plan. What is the strongest alternative, and what facts would make you change your recommendation?”
-- “How much can I contribute to an RA and deduct this tax year? Separate the legal rule, the calculation, and whether maximising it fits my goals.”
-- “I downloaded spreadsheets from eFiling. Archive and analyse them, tell me what was understood automatically, and list anything that still needs review.”
-- “Compare renting with buying this flat. Include all owner costs, liquidity, concentration, tax, and a downside case.”
-- “Review August. Am I on track, what changed, and should the approved budget itself be revised?”
-- “Refresh the official South African rules that could affect me, show what changed, and do not update dates unless you verified the primary source.”
-- “Add this YouTube channel to my council and fetch its newest two videos using Codex mode.”
+Useful starting prompts can be as simple as:
 
-Simple questions remain simple. A one-off calculation or explanation does not force a full review. Material advice draws only the relevant profile fields, evidence excerpts, dated rules, council notes, and calculations into context.
+- “Help me get set up.”
+- “Am I getting everything I can from my employee benefits?”
+- “What is the smartest way to handle my debt?”
+- “Does my savings plan actually make sense?”
+- “How much should I put into my RA?”
+- “I added my eFiling spreadsheets. What do they show?”
+- “Should I rent or buy this flat?”
+- “How did I do in August?”
+- “Please update the South African financial rules.”
+- “Add this YouTube channel to my council.”
+
+The agent supplies the discipline behind those short questions: it checks relevant uploaded evidence before asking for known facts, verifies changeable South African rules, consults only useful council material, tests meaningful alternatives, runs auditable calculations, and gives a direct recommendation when the evidence supports one. Simple questions remain simple; a one-off calculation or explanation does not force a full review or flood the context.
 
 ## What gets saved
 
@@ -70,7 +72,7 @@ The adviser can disagree with an approved plan. It should explain why, compare t
 
 ## Privacy
 
-Personal state, uploaded documents, extracted evidence, ledgers, reports, pending transcripts, generated council notes, and API keys are excluded from Git. Keep one copy of the workspace per person or household. Do not store passwords, OTPs, CVVs, recovery codes, full card numbers, or unnecessary identity documents.
+Personal state, uploaded documents, extracted evidence, ledgers, reports, pending transcripts, raw council source files, and API keys are excluded from Git. The bundled council contains only curated, attributed JSON notes; audit newly curated notes before sharing them. Keep one copy of the workspace per person or household. Do not store passwords, OTPs, CVVs, recovery codes, full card numbers, or unnecessary identity documents.
 
 Before publishing a fork, run `git status` and confirm no personal material has been force-added. See [SECURITY.md](SECURITY.md) for the reporting and data-handling policy.
 

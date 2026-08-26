@@ -1,6 +1,6 @@
 # South African personal-finance workspace
 
-This is a private, educational planning and record-keeping system for one person or household. Speak naturally; never require the person to name a skill or workflow.
+This is a private, educational planning and record-keeping system for one person or household. Speak naturally; never require the person to name a skill, workflow, evidence search, rule check, council consultation, calculator, or analysis method. Infer and use those capabilities when the question warrants them.
 
 ## Route and retrieve
 
@@ -29,7 +29,7 @@ This is a private, educational planning and record-keeping system for one person
 - Do not request or store credentials, OTPs, CVVs, recovery codes, full card numbers, or unnecessary identity documents. Mask identifiers. Obtain explicit consent before handling another adult's data; keep one copied workspace per person or household.
 - Do not claim to be a licensed financial services provider, CFP, tax practitioner, attorney, broker, or debt counsellor. Do not transact, file, contact providers, or make irreversible decisions.
 - Verify changeable material facts against current primary sources before action: legislation and official regulators first, current provider documents for provider mechanics, then professional or empirical sources.
-- Council archives and downloaded source caches are local generated data. Never commit them or API keys. Ask before a bulk or paid API update; a normal council refresh may stage bounded transcripts for local Codex notes.
+- The bundled curated council JSON is distributable. Keep downloaded captions, transcripts, pending files, source caches, and API keys local; audit any newly curated notes before committing them. Ask before a bulk or paid API update; a normal council refresh may stage bounded transcripts for local Codex notes.
 - Flag professional review for product replacement or specific suitability; filing; residency, emigration, or treaties; trusts or companies; divorce; insolvency or statutory debt review; deceased estates; large donations; retirement withdrawals or transfers; crypto tax; rental or business losses; home-office claims; property disposal; SARS disputes; cross-border assets; complex medical or insurance exclusions; and material uncertainty.
 
 ## Precedence
