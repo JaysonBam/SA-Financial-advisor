@@ -14,8 +14,10 @@ flowchart LR
     B --> E{Personal evidence needed?}
     E -->|yes| I[Document-index search]
     I --> X[Selected bounded excerpts]
-    E -->|no| D{Dated fact needed?}
-    X --> D
+    E -->|no| K{Enough information?}
+    X --> K
+    K -->|no| F[State known baseline and ask one focused follow-up]
+    K -->|yes| D{Dated fact needed?}
     D -->|yes| R[Relevant rules and primary URLs]
     D -->|no| C{Material advice?}
     R --> C
@@ -26,6 +28,8 @@ flowchart LR
 ```
 
 The point is selective context, not minimum context at any cost. Evidence metadata is searched before bodies; council titles before overviews; overviews before selected context. Missing evidence remains unknown.
+
+The clarification boundary sits after local retrieval and before deeper research or a recommendation. If a missing fact, preference, scope, or goal could materially change the analysis, the agent states the relevant known baseline and asks the smallest useful follow-up. It does not ask for information already present in the profile or evidence, and it proceeds with assumptions only when they are explicit, conditional, and still produce a useful reversible answer.
 
 ## Repository map
 

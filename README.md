@@ -23,25 +23,13 @@ The adviser does more than fit your life into a generic budget. It learns what m
 1. Clone or download the repository and open its folder as a Codex project.
 2. Send this as your first message:
 
-   > Set up this financial workspace for me and start onboarding. Explain the privacy boundary, then ask one useful question at a time. Check uploaded documents before asking me for facts, and do not save goals or a plan until I explicitly approve them.
+   > Set up my financial workspace.
 
 Codex will run the safe initializer, create the private files that Git intentionally excludes, read the framework instructions, and begin a natural conversation. You never need to name a skill or run a workflow yourself.
 
-If you prefer to initialise it manually:
-
-```powershell
-./tools/adviser.ps1 init
-```
-
-```bash
-./tools/adviser.sh init
-```
-
-The initializer is idempotent: rerunning it creates missing structure and does not overwrite existing personal data.
-
 ## How to use it
 
-Talk to it as you would talk to a thoughtful adviser. You do not need to tell it which skill, document, rule source, council member, calculator, or analysis method to use. It chooses those automatically when they add value.
+Talk to it as you would talk to a thoughtful adviser. You do not need special commands or financial knowledge.
 
 Useful starting prompts can be as simple as:
 
@@ -56,7 +44,7 @@ Useful starting prompts can be as simple as:
 - “Please update the South African financial rules.”
 - “Add this YouTube channel to my council.”
 
-The agent supplies the discipline behind those short questions: it checks relevant uploaded evidence before asking for known facts, verifies changeable South African rules, consults only useful council material, tests meaningful alternatives, runs auditable calculations, and gives a direct recommendation when the evidence supports one. If a missing preference, goal, scope, or fact could materially change the answer, it first states the relevant facts it found and asks one focused follow-up instead of guessing. It should not ask for information already present in the profile or evidence. Simple questions remain simple; a one-off calculation or explanation does not force a full review or flood the context.
+The adviser will use information you have already provided. If something important is missing, it will explain what it knows and ask a focused question instead of guessing. Simple questions remain simple.
 
 ## What gets saved
 
@@ -72,17 +60,17 @@ The adviser can disagree with an approved plan. It should explain why, compare t
 
 ## Privacy
 
-Personal state, uploaded documents, extracted evidence, ledgers, reports, pending transcripts, raw council source files, and API keys are excluded from Git. The bundled council contains only curated, attributed JSON notes; audit newly curated notes before sharing them. Keep one copy of the workspace per person or household. Do not store passwords, OTPs, CVVs, recovery codes, full card numbers, or unnecessary identity documents.
+Your personal profile, documents, financial records, and reports stay local and are excluded from Git. Keep one copy of the workspace per person or household. Do not store passwords, OTPs, CVVs, recovery codes, full card numbers, or unnecessary identity documents.
 
-Before publishing a fork, run `git status` and confirm no personal material has been force-added. See [SECURITY.md](SECURITY.md) for the reporting and data-handling policy.
+The included council contains curated notes, not raw transcripts. Before publishing your own version, ask Codex to check that no personal information has been included. See [SECURITY.md](SECURITY.md) for more detail.
 
 ## Keeping it current
 
-Ask Codex to refresh official rules or the council in natural language. Official-rule refreshes require current primary-source research; the local dates are never treated as proof of freshness. Council updates are incremental and can use either Codex or an optional OpenAI API key.
+Ask the adviser to update the South African rules or council whenever you want it refreshed.
 
 The repository ships a ready-to-search council of 644 curated video notes across five South African educators. These are attributed paraphrases rather than transcripts, so a fresh clone can consult the council immediately. Owners can disable members, add their own, or fetch newer videos later.
 
-See [CONFIGURATION.md](CONFIGURATION.md) to add, remove, or update council members and choose between Codex and API note generation.
+Advanced users can see [CONFIGURATION.md](CONFIGURATION.md) to customise the council.
 
 ## For maintainers
 
