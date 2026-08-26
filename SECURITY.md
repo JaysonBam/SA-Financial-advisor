@@ -6,7 +6,7 @@ Use the repository host's private security-reporting feature. Do not open a publ
 
 ## Data boundary
 
-This project is local-first. Git ignores authoritative personal state, uploads, originals, extracted evidence, ledgers, snapshots, reports, council transcripts and notes, and common secret files. Contributors should still inspect staged files because `git add -f` can bypass ignore rules.
+This project is local-first. Git ignores authoritative personal state, uploads, originals, extracted evidence, ledgers, snapshots, reports, raw or pending council transcripts, and common secret files. The tracked council archive contains only attributed notes derived from public sources. Contributors should still inspect staged files because `git add -f` can bypass ignore rules.
 
 Never request or store passwords, OTPs, CVVs, recovery codes, full card numbers, private keys, or unnecessary identity documents. Mask account, policy, tax, and identity numbers in screenshots or diagnostics. Obtain explicit consent before handling another adult's data and use one workspace copy per person or household.
 

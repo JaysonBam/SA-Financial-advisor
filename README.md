@@ -78,7 +78,7 @@ Before publishing a fork, run `git status` and confirm no personal material has 
 
 Ask Codex to refresh official rules or the council in natural language. Official-rule refreshes require current primary-source research; the local dates are never treated as proof of freshness. Council updates are incremental and can use either Codex or an optional OpenAI API key.
 
-The repository ships the default council member list, not a bulk transcript archive. A fresh clone can build local notes for only the members and videos its owner wants; until then, the adviser reports that no council material was consulted.
+The repository ships a ready-to-search council of 644 curated video notes across five South African educators. These are attributed paraphrases rather than transcripts, so a fresh clone can consult the council immediately. Owners can disable members, add their own, or fetch newer videos later.
 
 See [CONFIGURATION.md](CONFIGURATION.md) to add, remove, or update council members and choose between Codex and API note generation.
 
@@ -88,4 +88,4 @@ See [CONFIGURATION.md](CONFIGURATION.md) to add, remove, or update council membe
 - [CONFIGURATION.md](CONFIGURATION.md) covers document adapters, knowledge refreshes, council configuration, and API mode.
 - [CONTRIBUTING.md](CONTRIBUTING.md) explains safe contribution boundaries.
 
-Released under the [MIT License](LICENSE). Financial content and third-party source material retain their own attribution and legal status.
+Released under the [MIT License](LICENSE). Financial content and third-party source material retain their own attribution and legal status; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -15,6 +15,7 @@ from typing import Any, Callable
 CONFIG_RELATIVE = Path("knowledge/council/council.json")
 MEMBER_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
+FORBIDDEN_PUBLIC_KEYS = {"transcript", "raw_transcript", "caption", "caption_text", "note_markdown", "source_note"}
 
 
 def now() -> str:
@@ -331,10 +332,9 @@ def finalize_note(root: Path, pending_path: str | Path, note_path: str | Path) -
     member = _member(root, pending["member_id"])
     metadata = dict(pending["metadata"])
     video_id = metadata["video_id"]
-    slug = f"{_slug(metadata['title'])[:80]}-{video_id}"
     council_root = root / "knowledge" / "council"
-    video_relative = Path(member["folder"]) / "json" / "videos" / f"{slug}.json"
-    context_relative = Path(member["folder"]) / "json" / "context" / f"{slug}.json"
+    video_relative = Path(member["folder"]) / "json" / "videos" / f"{video_id}.json"
+    context_relative = Path(member["folder"]) / "json" / "context" / f"{video_id}.json"
     metadata.update({
         "channel": member["name"],
         "caption_status": "transcript_retrieved",
@@ -452,7 +452,7 @@ def rebuild_indexes(root: Path) -> dict[str, Any]:
         channels.append({"member_id": member["member_id"], "channel": member["name"], "folder": member["folder"], "video_count": len(member_videos), "note_count": sum(bool(item.get("full_context_json")) for item in member_videos)})
     generated = now()
     library = {"schema_version": "1.1", "generated_at": generated, "purpose": "Attributed human viewpoints; consequential claims require fresh primary-source verification.", "channels": channels, "videos": videos}
-    _atomic_json(council_root / "library-index.json", library)
+    _atomic_json(council_root / "library-index.json", library, compact=True)
     from retrieval import council as retrieval_council
     search = retrieval_council.build_search_index(root)
     return {"video_count": len(videos), "enabled_members": len(channels), "search_index_count": search["source_video_count"]}
@@ -468,5 +468,100 @@ def status(root: Path) -> dict[str, Any]:
         "indexed_video_count": len(library.get("videos", [])),
         "index_generated_at": library.get("generated_at"),
         "pending_count": pending["count"],
-        "generated_archives_tracked_by_git": False,
+        "curated_note_archive_distributable": True,
+        "raw_transcripts_distributable": False,
+    }
+
+
+def _strip_private_source_fields(value: Any, findings: list[str], location: str = "$") -> Any:
+    if isinstance(value, dict):
+        cleaned = {}
+        for key, item in value.items():
+            child = f"{location}.{key}"
+            if key in FORBIDDEN_PUBLIC_KEYS:
+                findings.append(child)
+                continue
+            cleaned[key] = _strip_private_source_fields(item, findings, child)
+        return cleaned
+    if isinstance(value, list):
+        return [_strip_private_source_fields(item, findings, f"{location}[{index}]") for index, item in enumerate(value)]
+    return value
+
+
+def _canonical_note_payload(payload: Any, member: dict[str, Any], video_id: str) -> Any:
+    video_relative = f"{member['folder']}/json/videos/{video_id}.json"
+    context_relative = f"{member['folder']}/json/context/{video_id}.json"
+    if isinstance(payload, dict):
+        result = {}
+        for key, value in payload.items():
+            if key in {"overview_json", "video_json"}:
+                result[key] = video_relative
+            elif key == "full_context_json":
+                result[key] = context_relative
+            else:
+                result[key] = _canonical_note_payload(value, member, video_id)
+        return result
+    if isinstance(payload, list):
+        return [_canonical_note_payload(item, member, video_id) for item in payload]
+    return payload
+
+
+def audit_public_archive(root: Path, repair: bool = False) -> dict[str, Any]:
+    """Prove that distributable notes contain summaries, not stored transcripts."""
+    config = load_config(root)
+    council_root = root / "knowledge" / "council"
+    checked = repaired = renamed = 0
+    invalid = []
+    forbidden = []
+    noncanonical = []
+    staged_writes: list[tuple[Path, Path, Any]] = []
+    seen_targets: set[Path] = set()
+    for member in config["members"]:
+        for path in sorted((council_root / member["folder"] / "json").rglob("*.json")):
+            checked += 1
+            relative = path.relative_to(root).as_posix()
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8-sig"))
+            except (OSError, json.JSONDecodeError) as exc:
+                invalid.append({"path": relative, "error": str(exc)})
+                continue
+            findings: list[str] = []
+            cleaned = _strip_private_source_fields(payload, findings)
+            video_id = cleaned.get("metadata", {}).get("video_id") if isinstance(cleaned, dict) else None
+            if not video_id or not VIDEO_ID.fullmatch(str(video_id)):
+                invalid.append({"path": relative, "error": "missing or invalid metadata.video_id"})
+                continue
+            target = path.with_name(f"{video_id}.json")
+            if target in seen_targets:
+                invalid.append({"path": relative, "error": f"duplicate canonical target {target.name}"})
+                continue
+            seen_targets.add(target)
+            if path != target:
+                noncanonical.append({"path": relative, "expected_name": target.name})
+            if findings:
+                forbidden.append({"path": relative, "fields": findings})
+            if repair:
+                staged_writes.append((path, target, _canonical_note_payload(cleaned, member, str(video_id))))
+
+    if repair and not invalid:
+        for source, target, payload in staged_writes:
+            _atomic_json(target, payload, compact=True)
+            repaired += 1
+            renamed += int(source != target)
+        for source, target, _ in staged_writes:
+            if source != target:
+                source.unlink()
+
+    remaining_forbidden = [] if repair else forbidden
+    remaining_names = [] if repair else noncanonical
+    return {
+        "checked_json_files": checked,
+        "invalid_json": invalid,
+        "forbidden_fields_found": forbidden,
+        "noncanonical_paths_found": noncanonical,
+        "files_rewritten": repaired,
+        "files_renamed": renamed,
+        "public_archive_safe": not invalid and not remaining_forbidden and not remaining_names,
+        "forbidden_keys": sorted(FORBIDDEN_PUBLIC_KEYS),
+        "canonical_path": "knowledge/council/<member>/json/{videos|context}/<video_id>.json",
     }

@@ -4,7 +4,7 @@ Contributions are welcome when they preserve privacy, evidence traceability, Sou
 
 ## Before opening a change
 
-1. Do not include personal profiles, statements, extracted text, ledger rows, reports, pending transcripts, generated council notes, credentials, or identifiers.
+1. Do not include personal profiles, statements, extracted text, ledger rows, reports, pending or raw transcripts, credentials, or identifiers. Curated council JSON may be contributed only for public sources after `council audit` passes.
 2. Use synthetic fixtures in tests. Never “anonymise” real financial records and commit them.
 3. Prefer current primary authorities for legal and regulatory claims. Record jurisdiction, effective dates, retrieval date, boundary, source URL, and verification requirement.
 4. Keep opinions attributed. Do not turn a council member's view into a rule.

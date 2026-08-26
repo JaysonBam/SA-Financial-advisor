@@ -44,7 +44,7 @@ A proper refresh verifies legislation, SARS, National Treasury, FSCA, or another
 
 ## Council members
 
-The tracked member list is `knowledge/council/council.json`. Generated indexes, transcripts, and notes are local and ignored by Git.
+The tracked member list is `knowledge/council/council.json`. The repository also ships curated JSON notes and search indexes for immediate use. Raw captions, pending transcripts, scraper checkpoints, CSVs, logs, and Markdown intermediates remain local and ignored by Git.
 
 List or inspect the configuration:
 
@@ -100,6 +100,16 @@ It discovers unseen videos, retrieves available captions, and writes ignored pen
 ```
 
 Codex then runs `council finalize` for that pending/note pair. Finalization validates the shape, writes the video and context JSON, removes the temporary transcript, and rebuilds both indexes. Full transcripts are not retained as final notes.
+
+Before publishing refreshed notes, run:
+
+```bash
+python tools/adviser.py council audit --repair
+python tools/adviser.py council rebuild
+python tools/adviser.py council audit
+```
+
+The final audit must report `public_archive_safe: true`.
 
 ## Updating council videos with the OpenAI API
 

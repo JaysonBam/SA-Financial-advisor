@@ -31,14 +31,24 @@ records/*
 reports/*
 !reports/README.md
 
-# Local generated council archive. Configuration and wrappers remain public.
-knowledge/council/*
+# Curated JSON council notes ship with the template. Raw and operational
+# material remains local.
+knowledge/council/**
 !knowledge/council/README.md
 !knowledge/council/council.json
 !knowledge/council/archive-youtube-channel.ps1
 !knowledge/council/build-library-json.ps1
+!knowledge/council/library-index.json
+!knowledge/council/search-index.json
+!knowledge/council/*/
+!knowledge/council/*/json/
+!knowledge/council/*/json/**
+knowledge/council/pending/
 knowledge/council/tools/
 knowledge/council/imports/
+knowledge/council/*/*.csv
+knowledge/council/*/*.log
+knowledge/council/*/video-index.json
 
 # Completed migration material retained locally for audit only
 knowledge/playbooks/legacy-skills/

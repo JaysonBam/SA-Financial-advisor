@@ -611,6 +611,8 @@ def council_command(args: argparse.Namespace) -> int:
         result = council_admin.pending_items(ROOT, args.member_id)
     elif args.action == "finalize":
         result = council_admin.finalize_note(ROOT, args.pending, args.note)
+    elif args.action == "audit":
+        result = council_admin.audit_public_archive(ROOT, args.repair)
     else:
         raise ValueError(f"Unknown council action: {args.action}")
     print(json.dumps(result, indent=2, ensure_ascii=False))
@@ -706,6 +708,9 @@ def parser() -> argparse.ArgumentParser:
     p = council_actions.add_parser("finalize", help="Validate a note JSON, archive it, and rebuild indexes")
     p.add_argument("--pending", required=True, help="Workspace-relative pending transcript JSON")
     p.add_argument("--note", required=True, help="Workspace-relative four-section note JSON")
+    p.set_defaults(func=council_command)
+    p = council_actions.add_parser("audit", help="Check that distributable JSON notes contain no raw transcript fields")
+    p.add_argument("--repair", action="store_true", help="Remove forbidden legacy fields and compact the curated note JSON")
     p.set_defaults(func=council_command)
     p = council_actions.add_parser("search", help="Discover titles or open only shortlisted overviews")
     p.add_argument("--query", required=True)

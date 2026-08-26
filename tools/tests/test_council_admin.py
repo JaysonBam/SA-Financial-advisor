@@ -88,6 +88,21 @@ class CouncilAdministrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "between 1 and 100"):
             council_admin.update_member(self.root, "example", "codex", max_new=0)
 
+    def test_public_archive_audit_removes_legacy_transcript_references(self):
+        path = self.root / "knowledge" / "council" / "example" / "json" / "videos" / "legacy.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"metadata": {"video_id": "legacy12345", "note_markdown": "old.md"}, "overview": {"text": "Public paraphrase"}, "transcript": "must not ship"}), encoding="utf-8")
+        before = council_admin.audit_public_archive(self.root)
+        self.assertFalse(before["public_archive_safe"])
+        repaired = council_admin.audit_public_archive(self.root, repair=True)
+        self.assertTrue(repaired["public_archive_safe"])
+        canonical = path.with_name("legacy12345.json")
+        self.assertFalse(path.exists())
+        self.assertTrue(canonical.exists())
+        payload = json.loads(canonical.read_text(encoding="utf-8"))
+        self.assertNotIn("transcript", payload)
+        self.assertNotIn("note_markdown", payload["metadata"])
+
 
 if __name__ == "__main__":
     unittest.main()

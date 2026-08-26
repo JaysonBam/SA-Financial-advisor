@@ -36,7 +36,7 @@ The point is selective context, not minimum context at any cost. Evidence metada
 | `person/` | Profile, goals, approved plan, decisions, compact brief | README tracked; state ignored |
 | `records/` | Inbox, immutable originals, extraction, ledger, overrides, snapshots | README tracked; data ignored |
 | `knowledge/rules/` | Dated rules, source register, parameters, primary-source snapshots | Tracked |
-| `knowledge/council/` | Member configuration plus local generated research archive | Config/docs tracked; archive ignored |
+| `knowledge/council/` | Member configuration plus curated public-source research notes | Curated JSON tracked; transcripts and operational files ignored |
 | `knowledge/playbooks/` | Shared reasoning standards and conditional topic depth | Tracked; migration archive ignored |
 | `tools/` | Initializer, ingestion, retrieval, calculators, reports, schemas, tests | Tracked |
 | `reports/` | Rebuildable current and historical views | README tracked; outputs ignored |
@@ -74,13 +74,15 @@ Classification is open-ended: an unfamiliar document is still archived and index
 
 Rules are structured retrieval aids linked to primary URLs. `knowledge-check` reports aging and effective-date issues; the `financial-knowledge` skill governs live verification and coordinated updates. A timestamp change without source verification is invalid maintenance.
 
-The council is opinion, not consensus or ground truth. `council.json` tracks enabled members. Generated notes are JSON-native, local, and ignored by Git. Search remains progressive:
+The council is opinion, not consensus or ground truth. `council.json` tracks enabled members. The repository includes a curated JSON seed archive so a clone works immediately; raw captions, pending transcripts, scraper checkpoints, logs, and Markdown intermediates remain ignored. Search remains progressive:
 
 1. `council search` returns lightweight metadata.
 2. `--stage overview` opens only shortlisted summaries.
 3. `council inspect` selects bounded passages from one full note.
 
 Disabling a member excludes them from rebuilt indexes without deleting the local archive.
+
+`council audit` verifies that distributable JSON contains no transcript or legacy source-note fields. It also enforces short, cross-platform paths: `videos/<video_id>.json` and `context/<video_id>.json`. Maintainers run `council audit --repair` before committing a refreshed archive.
 
 ## CLI surface
 
