@@ -1,0 +1,41 @@
+{
+  "jurisdiction": "ZA",
+  "year_of_assessment": 2027,
+  "effective_from": "2026-03-01",
+  "effective_to": "2027-02-28",
+  "retrieved_at": "2026-08-13",
+  "verify_before_action": true,
+  "primary_sources": ["SARS-BUDGET-2026", "RSA-RATES-ACT-3-2026", "SARS-PIT-RATES"],
+  "individual_income_tax": {
+    "brackets": [
+      {"lower": 0, "upper": 245100, "base_tax": 0, "rate": 0.18, "excess_over": 0},
+      {"lower": 245101, "upper": 383100, "base_tax": 44118, "rate": 0.26, "excess_over": 245100},
+      {"lower": 383101, "upper": 530200, "base_tax": 79998, "rate": 0.31, "excess_over": 383100},
+      {"lower": 530201, "upper": 695800, "base_tax": 125599, "rate": 0.36, "excess_over": 530200},
+      {"lower": 695801, "upper": 887000, "base_tax": 185215, "rate": 0.39, "excess_over": 695800},
+      {"lower": 887001, "upper": 1878600, "base_tax": 259783, "rate": 0.41, "excess_over": 887000},
+      {"lower": 1878601, "upper": null, "base_tax": 666339, "rate": 0.45, "excess_over": 1878600}
+    ],
+    "rebates": {"primary": 17820, "secondary_age_65": 9765, "tertiary_age_75": 3249},
+    "thresholds": {"under_65": 99000, "age_65_to_74": 153250, "age_75_plus": 171300}
+  },
+  "interest_exemption": {"under_65": 23800, "age_65_plus": 34500},
+  "tfsa": {"annual_contribution_limit": 46000, "lifetime_contribution_limit": 500000, "excess_contribution_tax_rate": 0.40, "unused_annual_room_carries_forward": false, "withdrawal_restores_room": false},
+  "retirement_contribution_deduction": {"percentage": 0.275, "annual_cap": 430000},
+  "medical_scheme_fee_credit_monthly": {"first_person": 376, "second_person": 376, "each_additional": 254},
+  "capital_gains": {"individual_inclusion_rate": 0.40, "annual_exclusion": 50000, "year_of_death_exclusion": 440000, "primary_residence_gain_exclusion": 3000000, "max_effective_rate_at_45_percent_marginal": 0.18},
+  "dividends_tax_rate": 0.20,
+  "securities_transfer_tax_rate": 0.0025,
+  "donations_tax": {"individual_annual_exemption": 150000, "rate_to_cumulative_30m": 0.20, "rate_above_cumulative_30m": 0.25},
+  "section18a_donation_deduction": {"maximum_percentage_of_taxable_income": 0.10, "requires_section18a_approved_recipient": true, "requires_valid_section18a_receipt": true, "excess_carries_forward": true},
+  "estate_duty": {"section_4a_abatement": 3500000, "rate_to_30m": 0.20, "rate_above_30m": 0.25},
+  "transfer_duty_effective_from": "2026-04-01",
+  "transfer_duty": [
+    {"lower": 0, "upper": 1210000, "base": 0, "rate": 0, "excess_over": 0},
+    {"lower": 1210001, "upper": 1663800, "base": 0, "rate": 0.03, "excess_over": 1210000},
+    {"lower": 1663801, "upper": 2329300, "base": 13614, "rate": 0.06, "excess_over": 1663800},
+    {"lower": 2329301, "upper": 2994800, "base": 53544, "rate": 0.08, "excess_over": 2329300},
+    {"lower": 2994801, "upper": 13310000, "base": 106784, "rate": 0.11, "excess_over": 2994800},
+    {"lower": 13310001, "upper": null, "base": 1241456, "rate": 0.13, "excess_over": 13310000}
+  ]
+}

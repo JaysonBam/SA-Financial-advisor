@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "calculation-ledger.schema.json",
+  "title": "Financial calculation ledger entry",
+  "type": "object",
+  "required": ["calculation_id", "methodology_version", "as_of", "currency", "basis", "input_hash", "source_ids", "assumption_set_id", "inputs", "formula_or_method", "result", "checks", "warnings"],
+  "properties": {
+    "calculation_id": {"type": "string", "minLength": 1},
+    "methodology_version": {"type": "string", "minLength": 1},
+    "as_of": {"type": "string", "format": "date"},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "basis": {"enum": ["nominal", "today_rand", "mixed_with_explicit_conversion"]},
+    "input_hash": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "assumption_set_id": {"type": ["string", "null"]},
+    "inputs": {"type": "object"},
+    "formula_or_method": {"type": "string"},
+    "rounding_rule": {"type": "string"},
+    "tolerance": {"type": ["number", "null"]},
+    "result": {},
+    "checks": {"type": "array", "items": {"type": "object"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "professional_review": {"type": "boolean"}
+  },
+  "additionalProperties": true
+}

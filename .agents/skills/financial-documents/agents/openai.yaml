@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial Documents"
+  short_description: "Ingest and retrieve private evidence safely"
+  default_prompt: "Process or find the financial documents relevant to my question without loading everything."

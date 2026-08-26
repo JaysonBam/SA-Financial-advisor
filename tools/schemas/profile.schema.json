@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private financial profile",
+  "type": "object",
+  "required": ["profile_version", "planning_mode", "currency"],
+  "properties": {
+    "profile_version": {"type": "string"},
+    "planning_mode": {"enum": ["comfort", "balanced", "accelerated", "custom"]},
+    "currency": {"const": "ZAR"},
+    "age": {"type": ["integer", "null"], "minimum": 0},
+    "tax_residency": {"type": ["string", "null"]},
+    "marital_regime": {"type": ["string", "null"]},
+    "dependants": {"type": "array", "items": {"type": "object"}},
+    "values": {"type": "array", "items": {"type": "string"}},
+    "protected_categories": {"type": "array", "items": {"type": "string"}},
+    "risk_attitude": {"type": ["string", "null"]},
+    "risk_capacity": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

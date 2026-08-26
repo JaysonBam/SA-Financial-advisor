@@ -1,0 +1,22 @@
+tiers:
+  1:
+    label: binding_or_official
+    examples: [legislation, SARS, National Treasury, FSCA, SARB, NCR, CMS, gov.za]
+    may_establish_law_or_limits: true
+  2:
+    label: provider_or_professional_primary
+    examples: [provider terms, cost profiles, MDDs, ASISA standards]
+    may_establish_law_or_limits: false
+  3:
+    label: evidence_or_reputable_education
+    examples: [peer-reviewed research, SPIVA, Investor.gov, CFPB, OECD, reputable education]
+    may_establish_law_or_limits: false
+  4:
+    label: discovery_only
+    examples: [forums, social media, finfluencers, affiliate content]
+    may_establish_law_or_limits: false
+rules:
+  - Pin every numeric rule to jurisdiction, effective date, retrieval date, and URL.
+  - Use provider material only for provider mechanics, never suitability.
+  - Cross-check Tier 3 and 4 tax, legal, safety, and product claims against Tier 1 or 2.
+  - Exclude forecasts, picks, promotional webinars, and affiliate rankings from canonical guidance.

@@ -1,0 +1,4 @@
+# Optional document adapters. The initializer, retrieval, calculators, and tests
+# otherwise use the Python standard library.
+openpyxl>=3.1,<4
+pypdf>=6,<7

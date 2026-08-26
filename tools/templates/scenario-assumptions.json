@@ -1,0 +1,19 @@
+{
+  "scenario": "rent-vs-buy",
+  "as_of": "2026-08-13",
+  "horizon_years": 10,
+  "purchase_price": 2000000,
+  "deposit": 200000,
+  "bond_rate_annual": 0.10,
+  "bond_term_years": 20,
+  "transfer_and_bond_costs": 100000,
+  "monthly_rates_levies_insurance": 4500,
+  "annual_maintenance_rate": 0.01,
+  "annual_owner_cost_growth": 0.05,
+  "annual_property_growth": 0.04,
+  "selling_cost_rate": 0.06,
+  "monthly_rent": 15000,
+  "annual_rent_growth": 0.05,
+  "annual_investment_return": 0.07,
+  "notes": "Illustrative values only; replace every field and run sensitivities."
+}

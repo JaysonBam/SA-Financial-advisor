@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial Adviser"
+  short_description: "Challenge and improve material money decisions"
+  default_prompt: "Give me an independent South African financial recommendation grounded in my evidence, current rules, and relevant human viewpoints."

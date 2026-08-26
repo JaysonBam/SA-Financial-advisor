@@ -1,0 +1,17 @@
+{
+  "method": "deterministic",
+  "as_of": "2026-08-13",
+  "assumption_set_id": "REPLACE-WITH-DATED-APPROVED-SET",
+  "source_ids": ["REPLACE-WITH-BALANCE-AND-ASSUMPTION-SOURCE-IDS"],
+  "starting_balance": 100000,
+  "monthly_contribution": 5000,
+  "horizon_months": 120,
+  "annual_inflation": 0.05,
+  "annual_contribution_growth": 0.05,
+  "contribution_timing": "end",
+  "cases": {
+    "low": {"annual_return": 0.04, "annual_fee": 0.01, "annual_tax_drag": 0.005},
+    "base": {"annual_return": 0.07, "annual_fee": 0.008, "annual_tax_drag": 0.003},
+    "high": {"annual_return": 0.09, "annual_fee": 0.006, "annual_tax_drag": 0.002}
+  }
+}

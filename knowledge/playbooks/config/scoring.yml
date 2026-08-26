@@ -1,0 +1,36 @@
+{
+  "methodology_version": "1.0.0",
+  "scale_per_pillar": [0, 1, 2, 3, 4],
+  "pillars": {
+    "cash_flow_resilience": 15,
+    "emergency_liquidity": 15,
+    "debt_affordability_and_cost": 15,
+    "goal_feasibility_and_progress": 15,
+    "retirement_and_investment_structure": 15,
+    "tax_and_benefit_administration": 10,
+    "insurance_medical_estate_protection": 10,
+    "behavioural_sustainability": 5
+  },
+  "bands": {
+    "vulnerable": [0, 34],
+    "foundation": [35, 54],
+    "stable": [55, 74],
+    "resilient": [75, 89],
+    "goal_optimized": [90, 100]
+  },
+  "confidence": {
+    "A": [90, 100],
+    "B": [75, 89],
+    "C": [55, 74],
+    "D": [0, 54]
+  },
+  "rules": [
+    "Unknown evidence is not assessed, never scored as zero.",
+    "Do not issue a total when essential balance or transaction evidence is missing.",
+    "Round the index to the nearest five and publish an indicative range.",
+    "Report coverage and confidence separately from financial health.",
+    "Keep critical warnings outside the score.",
+    "Do not score short-term market returns as success.",
+    "Compare trends only within the same methodology version."
+  ]
+}

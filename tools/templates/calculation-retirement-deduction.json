@@ -1,0 +1,12 @@
+{
+  "calculation": "retirement_deduction",
+  "as_of": "REPLACE-YYYY-MM-DD",
+  "remuneration": 0,
+  "taxable_income_before_retirement_deduction": 0,
+  "qualifying_current_contributions": 0,
+  "carried_forward_contributions": 0,
+  "percentage_limit": 0.275,
+  "monetary_cap": 430000,
+  "assumption_set_id": "REPLACE-ASSUMPTION-SET",
+  "source_ids": ["SARS-BUDGET-2026", "RSA-RATES-ACT-3-2026"]
+}

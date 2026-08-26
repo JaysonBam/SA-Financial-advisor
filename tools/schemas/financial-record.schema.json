@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Account, asset, liability, holding, property, benefit, or policy record",
+  "type": "object",
+  "required": ["record_id", "record_type", "as_of"],
+  "properties": {
+    "record_id": {"type": "string"},
+    "record_type": {"enum": ["account", "asset", "liability", "holding", "property", "employment_benefit", "insurance_policy", "tax_event"]},
+    "as_of": {"type": "string", "format": "date"},
+    "owner": {"type": ["string", "null"]},
+    "provider": {"type": ["string", "null"]},
+    "value": {"type": ["number", "null"]},
+    "currency": {"type": ["string", "null"]},
+    "tax_wrapper": {"type": ["string", "null"]},
+    "source_file_id": {"type": ["string", "null"]},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "details": {"type": "object"}
+  },
+  "additionalProperties": true
+}

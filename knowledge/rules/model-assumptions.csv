@@ -1,0 +1,5 @@
+assumption_set_id,assumption_id,topic,name,case,value,unit,basis,currency,as_of,effective_to,source_ids,classification,status,verify_before_use,notes
+BLANK-TEMPLATE,RETURN-NOMINAL,investments,Nominal annual return,base,,ratio,nominal,ZAR,2026-08-13,,,assumption,missing,true,No project-wide default; source for the goal and asset mix
+BLANK-TEMPLATE,INFLATION,planning,Annual inflation,base,,ratio,nominal,ZAR,2026-08-13,,,assumption,missing,true,Use current official CPI as context and a goal-specific range; do not equate one release with a long-run forecast
+BLANK-TEMPLATE,FEE-ANNUAL,investments,Annual all-in fee,base,,ratio,nominal,ZAR,2026-08-13,,,provider_fact,missing,true,Include advice platform fund trading FX tax and exit costs as applicable
+BLANK-TEMPLATE,DISCOUNT-RATE,scenarios,Annual discount rate,base,,ratio,nominal,ZAR,2026-08-13,,,assumption,missing,true,Justify separately from opportunity return and asset return

@@ -1,0 +1,14 @@
+# Keep repository-wide search focused on instructions, reusable code, and registers.
+person/
+records/
+reports/
+knowledge/council/*/
+knowledge/council/library-index.json
+knowledge/council/search-index.json
+knowledge/playbooks/legacy-skills/
+knowledge/playbooks/operating-guide.md
+knowledge/playbooks/reference/legacy-*.md
+knowledge/playbooks/reference/upstream-repository-review.md
+knowledge/rules/sources/official/*.pdf
+tools/.cache/
+__pycache__/

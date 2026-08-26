@@ -1,0 +1,59 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+credentials*.json
+
+# Python, Node, editors, and operating systems
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Authoritative personal state (created by `adviser init`)
+person/*
+!person/README.md
+
+# Private evidence, normalized records, snapshots, and derived reports
+records/*
+!records/README.md
+reports/*
+!reports/README.md
+
+# Local generated council archive. Configuration and wrappers remain public.
+knowledge/council/*
+!knowledge/council/README.md
+!knowledge/council/council.json
+!knowledge/council/archive-youtube-channel.ps1
+!knowledge/council/build-library-json.ps1
+knowledge/council/tools/
+knowledge/council/imports/
+
+# Completed migration material retained locally for audit only
+knowledge/playbooks/legacy-skills/
+knowledge/playbooks/operating-guide.md
+knowledge/playbooks/reference/legacy-*.md
+knowledge/playbooks/reference/upstream-repository-review.md
+
+# Generated calculations and scratch work
+tools/.cache/
+tmp/
+outputs/
+*.log
+
+# Rebuildable office-artifact inspection output
+*.inspect.ndjson
+formula-scan.json
+workbook-inspect.json
+qa-previews/

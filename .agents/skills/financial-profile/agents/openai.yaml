@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial Profile"
+  short_description: "Know the person without bloating context"
+  default_prompt: "Establish or update my financial profile naturally and reuse evidence I already supplied."

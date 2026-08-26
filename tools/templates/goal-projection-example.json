@@ -1,0 +1,15 @@
+{
+  "as_of": "2026-08-13",
+  "target_today_rand": 500000,
+  "horizon_months": 120,
+  "current_funding": 50000,
+  "annual_inflation": 0.05,
+  "contribution_timing": "end",
+  "assumption_set_id": "REPLACE-WITH-DATED-APPROVED-SET",
+  "source_ids": ["REPLACE-WITH-GOAL-EVIDENCE", "REPLACE-WITH-ASSUMPTION-SOURCES"],
+  "cases": {
+    "low": {"annual_net_return": 0.03},
+    "base": {"annual_net_return": 0.06},
+    "high": {"annual_net_return": 0.08}
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-08-26T00:00:00+00:00",
+  "defaults": {
+    "languages": ["en", "af"],
+    "max_new_videos": 5
+  },
+  "members": [
+    {
+      "member_id": "family-wealth-sa",
+      "name": "Family Wealth SA",
+      "folder": "FamilyWealthSA",
+      "channel_ref": "Family Wealth SA",
+      "seed_video_id": "DJEthBi1FQs",
+      "enabled": true
+    },
+    {
+      "member_id": "financial-bunny",
+      "name": "Financial Bunny",
+      "folder": "FinancialBunny",
+      "channel_ref": "Financial Bunny South Africa",
+      "seed_video_id": "COHskEFJJ3M",
+      "enabled": true
+    },
+    {
+      "member_id": "honest-money",
+      "name": "Honest Money",
+      "folder": "honest_money",
+      "channel_ref": "Honest Money South Africa",
+      "seed_video_id": "vMhOQtLYpSQ",
+      "enabled": true
+    },
+    {
+      "member_id": "money-with-carla",
+      "name": "Money with Carla",
+      "folder": "Money with Carla",
+      "channel_ref": "Money with Carla South Africa",
+      "seed_video_id": "oMjekE0xjLE",
+      "enabled": true
+    },
+    {
+      "member_id": "money-marx",
+      "name": "Money Marx",
+      "folder": "MoneyMarx",
+      "channel_ref": "Money Marx South Africa",
+      "seed_video_id": "_fGalkWguFc",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized transaction row",
+  "type": "object",
+  "required": ["transaction_id", "account_id", "posted_date", "amount", "currency", "source_file_id"],
+  "properties": {
+    "transaction_id": {"type": "string"},
+    "account_id": {"type": "string"},
+    "posted_date": {"type": "string", "format": "date"},
+    "amount": {"type": "number", "description": "Positive inflow, negative outflow."},
+    "currency": {"type": "string", "minLength": 3, "maxLength": 3},
+    "description_original": {"type": "string"},
+    "category": {"type": ["string", "null"]},
+    "essentiality": {"enum": ["essential", "discretionary", "goal", "review", "exclude", "unknown", null]},
+    "recurring": {"type": ["boolean", "null"]},
+    "goal_id": {"type": ["string", "null"]},
+    "source_file_id": {"type": "string"},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "user_override": {"type": "boolean"}
+  },
+  "additionalProperties": true
+}

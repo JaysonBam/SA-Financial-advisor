@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial Review"
+  short_description: "Track reality against goals and adapt"
+  default_prompt: "Review my current finances from the latest evidence and tell me plainly what should change."

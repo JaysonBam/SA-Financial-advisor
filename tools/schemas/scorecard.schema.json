@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Confidence-aware scorecard",
+  "type": "object",
+  "required": ["methodology_version", "as_of", "coverage_pct", "confidence_grade", "critical_warnings"],
+  "properties": {
+    "methodology_version": {"type": "string"},
+    "as_of": {"type": "string", "format": "date"},
+    "index_rounded": {"type": ["integer", "null"], "minimum": 0, "maximum": 100},
+    "indicative_range": {"type": ["array", "null"], "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+    "health_band": {"enum": ["vulnerable", "foundation", "stable", "resilient", "goal_optimized", "not_yet_scorable"]},
+    "coverage_pct": {"type": "integer", "minimum": 0, "maximum": 100},
+    "confidence_grade": {"enum": ["A", "B", "C", "D"]},
+    "not_assessed": {"type": "array", "items": {"type": "string"}},
+    "critical_warnings": {"type": "array", "items": {"type": "string"}},
+    "trend_comparable": {"type": "boolean"}
+  },
+  "additionalProperties": true
+}

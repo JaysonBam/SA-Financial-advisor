@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-08-13",
+  "source_ids": ["REPLACE-WITH-CURRENT-STATEMENT-AND-AGREEMENT-SOURCE-IDS"],
+  "extra_payment": 1500,
+  "max_months": 600,
+  "debts": [
+    {"debt_id": "DEBT-EXAMPLE-1", "balance": 25000, "annual_rate": 0.22, "minimum_payment": 1200, "monthly_fee": 69, "monthly_credit_life": 0},
+    {"debt_id": "DEBT-EXAMPLE-2", "balance": 65000, "annual_rate": 0.14, "minimum_payment": 1800, "monthly_fee": 69, "monthly_credit_life": 75}
+  ]
+}

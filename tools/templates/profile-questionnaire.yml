@@ -1,0 +1,16 @@
+interview_version: "1.0.0"
+status: not_started
+sections:
+  - identity_household_residency
+  - life_context_values_changes
+  - goals_and_tradeoffs
+  - planning_style_and_protected_spending
+  - employment_income_and_benefits
+  - cash_flow_and_irregular_costs
+  - accounts_assets_investments_properties
+  - liabilities_and_obligations
+  - insurance_medical_estate
+  - tax_and_foreign_interests
+  - risk_attitude_capacity_liquidity
+  - privacy_consent_and_professional_support
+answers_may_include: [unknown, not_applicable, prefer_not_to_say]

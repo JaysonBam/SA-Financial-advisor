@@ -1,0 +1,8 @@
+{
+  "calculation": "financial_independence",
+  "as_of": "REPLACE-YYYY-MM-DD",
+  "annual_spending_today": 0,
+  "withdrawal_rates": [0.03, 0.035, 0.04],
+  "assumption_set_id": "REPLACE-ASSUMPTION-SET",
+  "source_ids": []
+}

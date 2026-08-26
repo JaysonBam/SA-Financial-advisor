@@ -1,0 +1,2 @@
+goal_id,title,why_it_matters,priority,target_date,target_amount_today,current_funding,monthly_contribution,inflation_assumption,minimum_success,amount_flexibility,date_flexibility,status
+G001,Emergency reserve,Protect essential life,1,,,,,,minimum viable reserve,medium,medium,draft

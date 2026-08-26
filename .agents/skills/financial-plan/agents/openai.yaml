@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial Plan"
+  short_description: "Build flexible goals, budgets, and projections"
+  default_prompt: "Build or revise a goal-led plan, let me iterate naturally, and save it only when I approve it."

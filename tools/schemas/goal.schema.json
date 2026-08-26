@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Financial goal row",
+  "type": "object",
+  "required": ["goal_id", "title", "priority", "status"],
+  "properties": {
+    "goal_id": {"type": "string"},
+    "title": {"type": "string", "minLength": 1},
+    "priority": {"type": "integer", "minimum": 1},
+    "target_date": {"type": ["string", "null"], "format": "date"},
+    "target_amount_today": {"type": ["number", "null"], "minimum": 0},
+    "minimum_success": {"type": ["string", "null"]},
+    "amount_flexibility": {"enum": ["low", "medium", "high", null]},
+    "date_flexibility": {"enum": ["low", "medium", "high", null]},
+    "status": {"enum": ["draft", "active", "paused", "funded", "completed", "cancelled"]}
+  },
+  "additionalProperties": true
+}

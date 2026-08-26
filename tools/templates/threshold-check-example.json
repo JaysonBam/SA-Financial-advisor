@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-08-13",
+  "tax_year": 2027,
+  "tfsa": {
+    "history_complete": false,
+    "annual_contributions": 0,
+    "lifetime_contributions": 0,
+    "safety_buffer": 0
+  }
+}

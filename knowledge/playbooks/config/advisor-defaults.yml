@@ -1,0 +1,22 @@
+methodology_version: "1.0.0"
+currency: ZAR
+planning_mode: balanced
+challenge_level: candid
+fun_money_is_protected: true
+report_length: concise
+emergency_fund:
+  starter_target_zar: null
+  base_months_essential_expenses: 3
+  common_range_months: [3, 6]
+  adjustment_factors:
+    - income_volatility
+    - number_of_earners
+    - dependants
+    - health_and_insurance
+    - job_market
+    - near_term_costs
+scoring:
+  round_to: 5
+  show_range: true
+  unknown_is_zero: false
+  minimum_transaction_months: 3

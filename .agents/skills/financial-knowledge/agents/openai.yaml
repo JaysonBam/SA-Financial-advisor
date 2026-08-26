@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial Knowledge"
+  short_description: "Find current SA rules and council perspectives"
+  default_prompt: "Retrieve the dated South African rules and relevant council viewpoints for my question."
